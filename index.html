@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pulse 299 Dashboard</title>
+
+    <!-- Import Inter font (400–900) -->
+    <!-- Inter Variable Font: weights 100–900 -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="left-item">
+                    <img src="assets/icons/logo-pulse.svg" alt="brand-logo-icon" class="logo-icon">
+                    <span>Pulse 299</span>
+                </div>
+                <img src="assets/icons/dropdown.svg" alt="drop-nav">
+            </div>
+
+            <nav class="navigation">
+                <a href="#">
+                    <img src="assets/icons/dashboard.svg" alt="">
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="active">
+                    <img src="assets/icons/Subscriptions.svg" alt="">
+                    <span>Subscriptions</span>
+                </a>
+                <a href="#">
+                    <img src="assets/icons/Customers.svg" alt="">
+                    <span>Customers</span>
+                </a>
+                <a href="#">
+                    <img src="assets/icons/Support.svg" alt="">
+                    <span>Support</span>
+                </a>
+                <a href="#">
+                    <img src="assets/icons/Settings.svg" alt="">
+                    <span>Settings</span>
+                </a>
+                <a href="#">
+                    <img src="assets/icons/Calendar.svg" alt="">
+                    <span>Calendar</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="page-header">
+                <h1>Subscriptions</h1>
+
+                <div class="header-actions">
+                    <button class="export-btn" id="reset-btn">Restore Data</button>
+                    <button class="export-btn">Export</button>
+                    <button class="add-btn" id="add-subscription">Add subscription</button>
+                </div>
+            </header>
+
+            <!-- Subscription form -->
+            <div id="subscription-form-container" hidden>
+                <form id="subscription-form">
+                    <div>
+                        <label for="customer-name">Customer Name</label>
+                        <input type="text" id="customer-name" name="name" required />
+                    </div>
+
+                    <div>
+                        <label for="customer-email">Email</label>
+                        <input type="email" id="customer-email" name="email" required />
+                    </div>
+
+                    <div>
+                        <label for="subscription-plan">Subscription Plan</label>
+                        <select id="subscription-plan" name="plan" required>
+                            <option value="Free">Free</option>
+                            <option value="Pro">Pro</option>
+                            <option value="Enterprise">Enterprise</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="subscription-status">Status</label>
+                        <select id="subscription-status" name="status" required>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <button type="submit" id="save-subscription-btn">Save Subscription</button>
+                        <button type="button" id="cancel-subscription-btn">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Statistics -->
+            <section class="stats" aria-label="Subscription statistics">
+                <div class="stat-card">
+                    <p>Total customers</p>
+                    <h2 id="total-customers">1,209</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Active customers</p>
+                    <h2 id="active-customers">908</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>MRR</p>
+                    <h2 id="monthly-revenue">$3,209</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Active Pro subscribers</p>
+                    <h2 id="pro-customers">698</h2>
+                </div>
+            </section>
+
+            <!-- Search and Filter -->
+            <section class="toolbar">
+                <div class="search-box">
+                    <img src="assets/icons/search-icon.svg" alt="search-icon">
+                    <input id="search-input" type="search" aria-label="Search subscriptions by name or email"
+                        placeholder="Search by name or email">
+                </div>
+
+                <button type="button" id="filter-btn" class="filter-btn" aria-expanded="false"
+                    aria-controls="filter-panel">
+                    <img src="assets/icons/filter.svg" alt="">
+                    Filter
+                </button>
+                <div id="filter-panel" class="filter-panel" hidden>
+                    <label for="status-filter">Subscription status</label>
+
+                    <select id="status-filter">
+                        <option value="all">All subscriptions</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+
+                    <label for="plan-filter">Subscription plan</label>
+
+                    <select id="plan-filter">
+                        <option value="all">All plans</option>
+                        <option value="Free">Free</option>
+                        <option value="Pro">Pro</option>
+                        <option value="Enterprise">Enterprise</option>
+                    </select>
+
+                    <button type="button" id="clear-filters">
+                        Clear filters
+                    </button>
+                </div>
+            </section>
+
+            <!-- Subscriptions Table -->
+            <section class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" class="checkbox" aria-label="Select all"></th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Plan</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="subscriptions-body">
+
+                    </tbody>
+                </table>
+
+                <!-- Pagination -->
+                <nav class="pagination" aria-label="Table pagination">
+                    <button type="button" aria-label="Previous page" id="prev-page">
+                        <img src="assets/icons/arrow left.svg" alt="">
+                    </button>
+
+                    <button type="button" aria-label="Next page" id="next-page">
+                        <img src="assets/icons/arrow right.svg" alt="">
+                    </button>
+
+                    <p>Showing <span id="pagination-info"></span> of <span id="page-counter"></span> subscriptions
+                    </p>
+                </nav>
+
+            </section>
+
+        </main>
+    </div>
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
